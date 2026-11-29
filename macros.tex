@@ -2,6 +2,12 @@
 % СОБСТВЕННЫЕ КОМАНДЫ
 % ==========================================
 
+% Номер главы входит в название и задаёт нумерацию подразделов.
+\newcommand{\thesischapter}[1]{%
+    \refstepcounter{section}%
+    \unnsection{Глава~\thesection. #1}%
+}
+
 % Секция без нумерации
 \newcommand{\unnsection}[1]{
     \section*{#1}

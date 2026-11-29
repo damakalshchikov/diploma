@@ -1,7 +1,7 @@
 \PassOptionsToPackage{pdfpagelabels=false}{hyperref}
 
-% Шрифт всего документа - 12pt. Тип документа - статья
-\documentclass[12pt]{article}
+% Шрифт всего документа - 14pt. Тип документа - статья
+\documentclass[14pt]{extarticle}
 
 % Параметры документа (дисциплина, тема, преподаватель и т.п.)
 % Загружаем первым, чтобы флаги из config.tex были доступны в преамбуле
@@ -31,6 +31,9 @@
 
 % Расширенные математические формулы и окружения
 \usepackage{amsmath}
+\usepackage{setspace}
+\onehalfspacing
+\setlength{\emergencystretch}{2em}
 
 % Запятая как разделитель дробной части (вместо точки)
 \usepackage{icomma}
@@ -75,6 +78,12 @@
 
 % Настройка ориентаций страниц
 \usepackage{pdflscape}
+\usepackage{fancyhdr}
+\fancyhf{}
+\fancyhead[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{18pt}
+\pagestyle{fancy}
 
 % ==========================================
 % PDF И ССЫЛКИ
@@ -91,7 +100,9 @@
 % ==========================================
 
 % Настройка отображения содержания (точки между заголовком и номером страницы)
-\usepackage{tocloft}
+\usepackage{titlesec}
+\titleformat{\section}[block]{\centering\normalfont\Large\bfseries}{}{0pt}{}
+\usepackage[titles]{tocloft}
 \renewcommand{\cftdot}{.}
 \renewcommand{\cftsecdotsep}{\cftdotsep}
 
@@ -102,7 +113,14 @@
 
 % Библиография в стиле ГОСТ (флаг \bibtrue)
 \ifbib
-    \usepackage[backend=biber, style=gost-numeric, language=autobib, autolang=other]{biblatex}
+    \usepackage[backend=biber, sorting=none, style=gost-numeric, language=autobib, autolang=other]{biblatex}
+    % Полное описание со сведениями об ответственности в нумерованном списке.
+    \AtBeginBibliography{%
+        \toggletrue{bbx:gostbibliography}%
+        \renewcommand*{\revsdnamepunct}{\addcomma}%
+        \renewcommand*{\labelnamepunct}{\addperiod\space}%
+        \setcounter{maxnames}{99}%
+    }
     \addbibresource{references.bib}
 \fi
 
@@ -134,27 +152,26 @@
 \begin{document}
 
     % Отключает нумерацию страниц в титульном листе и в содержании
-    \pagenumbering{gobble}
+    \pagestyle{empty}
 
     % Титульная страница
-    \input{pages/titlepage}
+    % \input{pages/titlepage}
 
     % Содержание
-    \begin{center}
-        \tableofcontents
-    \end{center}
+    \tableofcontents
 
     % Новая страница
     \newpage
 
-    % Нумерация с 3-его номера
-    \pagenumbering{arabic}
-    \setcounter{page}{3}
+    % Продолжаем счёт страниц после содержания
+    \pagestyle{fancy}
 
     % ==========================================
     % СОДЕРЖАНИЕ ОТЧЁТА
     % ==========================================
 
+    \input{chapters/introduction}
+    \clearpage
     \input{chapters/chapter1}
 
     % Список литературы (управляется флагом \ifbib в config.tex)
