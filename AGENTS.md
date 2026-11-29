@@ -28,10 +28,11 @@ Open `build/main.pdf` to review the result. Add `-pvc` to the `latexmk` command 
 
 ## LaTeX conventions
 
-Keep this contributor guide in English. Write thesis prose and source comments in Russian. Follow the four-space indentation used in nested environments and conditionals. Use `\unnsection` and `\unnsubsection` for unnumbered headings that belong in the table of contents. The repository has no configured formatter or linter.
+Keep this contributor guide in English. Write thesis prose and source comments in Russian. Use `\unnsection` and `\unnsubsection` for unnumbered headings that belong in the table of contents. The repository has no configured formatter or linter.
 
 ## Thesis style and formatting
 
+- Use four spaces per nesting level in LaTeX source, following `pages/titlepage.tex`. Indent subordinate headings and paragraphs one level under their parent heading. Inside environments, display equations, and conditionals, indent the contents one further level and align the closing command with the opening command.
 - Center all top-level headings, including the table of contents, introduction, chapters, and bibliography. Omit standalone section numbers in headings and contents entries. Start each chapter with `\thesischapter{title}` to include the chapter number in its title and retain subsection numbering such as 1.1. Set heading alignment in `main.tex`.
 - Center page numbers in the header. Count the title page and table of contents in the pagination, but hide their page numbers.
 - Use em dashes sparingly. When a list of definitions or omitted verbs would require several dashes, rephrase the passage or split it into sentences.
