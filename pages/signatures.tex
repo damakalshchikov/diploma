@@ -1,0 +1,25 @@
+% Блок подписей целиком переносится на следующую страницу при нехватке места.
+\par\bigskip
+\noindent
+\begin{minipage}{\linewidth}
+    \singlespacing
+    \fontsize{12}{14}\selectfont
+    Практикант\hfill
+    \reportField{97mm}{\studentName}{(ФИО полностью)}\hfill
+    \reportField{30mm}{}{(подпись)}\par
+    \vspace{7mm}
+
+    Отчет о прохождении практической подготовки сдан
+    «\underline{\hspace{10mm}}» \underline{\hspace{32mm}} 20\underline{\hspace{7mm}}~г.\par
+    \vspace{6mm}
+
+    Оценка\quad\hrulefill\par
+    \vspace{6mm}
+
+    \begin{minipage}[t]{54mm}
+        Руководитель практической\\
+        подготовки от Университета
+    \end{minipage}\hfill
+    \reportField{86mm}{\practiceSupervisor}{(ФИО полностью, должность)}\hfill
+    \reportField{24mm}{\vphantom{\parbox[t]{86mm}{\centering\strut\practiceSupervisor}}}{(подпись)}
+\end{minipage}
