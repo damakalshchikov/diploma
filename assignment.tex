@@ -1,0 +1,87 @@
+% Отдельная сборка индивидуального задания
+\documentclass[12pt,a4paper]{article}
+\input{config}
+\input{macros}
+\usepackage{fontspec}
+\setmainfont{\mainfont}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\usepackage{graphicx,array}
+\graphicspath{{images/}}
+\usepackage[hmargin=26mm,top=16mm,bottom=28mm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+    \begingroup
+        \centering
+        \includegraphics[width=56mm]{logo.png}\par
+        \textbf{МИНОБРНАУКИ РОССИИ\\
+            федеральное государственное автономное образовательное учреждение\\
+            высшего образования\\
+            «Московский государственный технологический университет «СТАНКИН»\\
+            (ФГАОУ ВО «МГТУ «СТАНКИН»)}\par
+        \vspace{19mm}
+
+        ИНДИВИДУАЛЬНОЕ ЗАДАНИЕ\\
+        ДЛЯ ПРОХОЖДЕНИЯ ПРАКТИЧЕСКОЙ ПОДГОТОВКИ, ПРОВОДИМОЙ В ВИДЕ\par
+        \reportField{\linewidth}{\textbf{\practiceType}}{(вид практической подготовки)}\par
+        \vspace{9mm}
+
+        ОБУЧАЮЩЕГОСЯ \underline{\makebox[9mm]{\courseYear}} КУРСА
+        \reportField{40mm}{\levelEducation}{(уровень профессионального образования)}
+        ГРУППЫ \underline{\makebox[25mm]{\group}}\par
+        \vspace{11mm}
+
+        \reportField{\linewidth}{\textbf{\studentName}}{(ФИО полностью)}\par
+        \vspace{16mm}
+
+        \begin{tabular}{@{}p{65mm}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{89mm}@{}}
+            \multicolumn{2}{@{}l}{Кафедра:\qquad \departmentName}\\[9mm]
+            Направление подготовки\newline (Специальность): & \specialization \\\noalign{\vskip 3mm}
+            \cline{2-2}\noalign{\vskip 4mm}
+            Место прохождения\newline практической подготовки: & \practicePlace \\\noalign{\vskip 3mm}
+            \cline{2-2}\noalign{\vskip 4mm}
+            Сроки прохождения\newline практической подготовки: & \practiceDates
+        \end{tabular}\par
+        \vfill
+        Москва\\
+        \yearFooter\par
+    \endgroup
+    \clearpage
+    \vspace*{10mm}
+
+    1.\quad Цель:\par\medskip
+    Исследовать методы оптимизации размещения виртуальных машин с учётом потребляемой мощности серверов и коммутаторов и балансировки трафика в сети центра обработки данных.\par\bigskip
+
+    2.\quad Задание:\par\medskip
+    Провести сравнительный анализ существующих методов размещения виртуальных машин и маршрутизации сетевых потоков. Сформулировать математическую модель минимизации потребляемой мощности при ограничении максимальной относительной загрузки каналов связи. Обосновать выбор дискретного метода роя частиц и определить дальнейшие этапы исследования.\par\bigskip
+
+    3.\quad План-график выполнения работ:\par\bigskip
+    \begingroup
+        \renewcommand{\arraystretch}{1.35}
+        \setlength{\tabcolsep}{1.5mm}
+        \begin{tabular}{|>{\centering\arraybackslash}m{9mm}|>{\centering\arraybackslash}m{92mm}|>{\centering\arraybackslash}m{47mm}|}
+            \hline
+            № & Этапы & Сроки выполнения \\ \hline
+            1 & Подбор источников по размещению виртуальных машин и маршрутизации потоков & 28.09.2026\,--\,15.10.2026 \\ \hline
+            2 & Сравнение моделей энергопотребления и показателей загрузки каналов & 16.10.2026\,--\,30.10.2026 \\ \hline
+            3 & Выбор целевой функции и описание ограничений на ресурсы серверов и сети & 31.10.2026\,--\,10.11.2026 \\ \hline
+            4 & Обоснование применения метода роя частиц для размещения машин и выбора маршрутов & 11.11.2026\,--\,05.12.2026 \\ \hline
+            5 & Подготовка плана сравнения с точным и жадным алгоритмами и проверки решений в ns-3. Оформление отчёта & 06.12.2026\,--\,27.12.2026 \\ \hline
+        \end{tabular}\par
+    \endgroup
+    \vspace{19mm}
+
+    Практикант\hfill
+    \reportField{86mm}{\studentName}{(ФИО полностью)}\hfill
+    \reportField{28mm}{}{(подпись)}\par
+    \vspace{12mm}
+
+    \begin{minipage}[t]{54mm}
+        Руководитель практической\\
+        подготовки от Университета
+    \end{minipage}\hfill
+    \reportField{80mm}{\practiceSupervisor}{(ФИО полностью, должность)}\hfill
+    \reportField{20mm}{\vphantom{\parbox[t]{80mm}{\centering\strut\practiceSupervisor}}}{(подпись)}
+\end{document}
