@@ -25,3 +25,13 @@
     \subsubsection*{#1}
     \addcontentsline{toc}{subsubsection}{#1}
 }
+
+% Поле бланка с пояснением под линией
+\newcommand{\reportField}[3]{%
+    \begin{minipage}[t]{#1}
+        \centering
+        \strut#2\par
+        \hrule
+        {\fontsize{9}{10}\selectfont\itshape #3\par}
+    \end{minipage}%
+}

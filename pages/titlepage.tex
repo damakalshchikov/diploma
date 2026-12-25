@@ -1,120 +1,40 @@
-% Титульная страница
-\begin{titlepage}
-
-    % Логотип вуза
-    \begin{figure}
-        \centering
-        \includegraphics[width=0.35\linewidth]{logo.png}
-    \end{figure}
-
-    % Подпись под логотипом
-    \begin{center}
-        \textbf{МИНОБРНАУКИ РОССИИ} \\[2pt]
-        \textbf{Федеральное государственное автономное образовательное учреждение} \\
-        \textbf{высшего образования} \\
-        \textbf{<<Московский государственный технологический университет <<СТАНКИН>>} \\
-        \textbf{(ФГАОУ ВО <<МГТУ <<СТАНКИН>>)} \\[4pt]
-        % Разделительная линия
-        \hrule
-    \end{center}
-
-    % Институт
-    \noindent
-    \begin{minipage}[t]{0.5\textwidth}
-        \raggedright
-        \textbf{Институт} \\
-        \textbf{информационных} \\
-        \textbf{технологий}
-    \end{minipage}
-    % Кафедра
-    \hfill
-    \begin{minipage}[t]{0.5\textwidth}
-        \raggedleft
-        \textbf{Кафедра} \\
-        \textbf{\kafedraFirstString} \\
-        \textbf{\kafedraSecondString}
-    \end{minipage}
-    \vspace{1cm}
-
-    % Название работы
-    \begin{center}
-        Отчёт о выполнении \workType~работы по дисциплине \\[2pt] <<\discipline>>
-    \end{center}
-    \vspace{0.5cm}
-
-    % Кто выполнил работу
-    \begin{center}
-        Студента
-        \hspace{0.2ex}
-        \underline{\hspace{1ex}\textit{\courseYear}\hspace{1ex}}
-        \hspace{0.2ex}
-        курса
-        \begin{tabular}[t]{c}
-            \underline{\hspace{3ex}\textit{\levelEducation}\hspace{3ex}}
-            \\[-4pt]
-            {\tiny\textit{(уровень профессионального образования)}}
-        \end{tabular}
-        группы
-        \hspace{0.2ex}
-        \underline{\hspace{1ex}\textit{\group}\hspace{1ex}} \\[10pt]
-        % ФИО
-        \underline{\makebox[12cm]{\lastName~\firstName~\middleName}}
-    \end{center}
-    \vspace{0.5cm}
-
-    % Тема работы
-    \begin{center}
-        На тему \\[3pt] \underline{\makebox[12cm]{\topic}}
-    \end{center}
-    \vspace{2cm}
-
-    % Направление и профиль подготовки
-    \noindent
-    \begin{minipage}[t]{0.5\textwidth}
-        \raggedright
-        Направление: \\[5pt]
-        Профиль подготовки:
-    \end{minipage}
-    \begin{minipage}[t]{0.5\textwidth}
-        \raggedleft
-        \specialization \\[5pt]
-        \trainingProfile
-    \end{minipage}
-    \vspace{1cm}
-
-    % Дата сдачи отчёта
-    \noindent
-    Отчёт сдан~~~<<\underline{\makebox[4em]{\vphantom{\dateSubmission}}}>>~~~\underline{\makebox[10em]{\vphantom{\monthSubmission}}}~~~20\underline{\makebox[2em]{\vphantom{\yearSubmission}}} г.
-
-    \vspace{0.5cm}
-
-    % Оценка
-    \noindent
-    Оценка:~~~\underline{\makebox[3cm]{\vphantom{text}}}
-
-    \vspace{0.5cm}
-
-    % Преподаватель
-    \noindent
-    \begin{minipage}[t]{0.17\textwidth}
-        Преподаватель
-    \end{minipage}
-    \begin{minipage}[t]{0.7\textwidth}
-        \centering
-        \underline{\makebox[12cm]{\teacher}} \\
-        {\small\textit{(Ф.И.О., должность, степень, звание.)}}
-    \end{minipage}
-    \hfill
-    \begin{minipage}[t]{0.1\textwidth}
-        \centering
-        \underline{\makebox[2cm]{\vphantom{\teacher}}} \\
-        {\small\textit{(подпись)}}
-    \end{minipage}
-    \vfil
-
-    % Колонтитул
-    \enlargethispage{3cm}
+\thispagestyle{empty}
+\begingroup
+    \singlespacing
+    \fontsize{12}{14}\selectfont
     \centering
-    \small Москва, \yearFooter~г.
+    \includegraphics[width=0.33\linewidth]{logo.png}\par
+    \textbf{МИНОБРНАУКИ РОССИИ\\
+        федеральное государственное автономное образовательное учреждение\\
+        высшего образования\\
+        «Московский государственный технологический университет «СТАНКИН»\\
+        (ФГАОУ ВО «МГТУ «СТАНКИН»)}\par
+    \smallskip
+    \hrule
+    \vspace{18mm}
 
-\end{titlepage}
+    ОТЧЕТ\\
+    О ПРОХОЖДЕНИИ ПРАКТИЧЕСКОЙ ПОДГОТОВКИ, ПРОВОДИМОЙ В ВИДЕ\par
+    \medskip
+    \reportField{\linewidth}{\textbf{\practiceType}}{(вид практической подготовки)}\par
+    \vspace{8mm}
+
+    ОБУЧАЮЩЕГОСЯ \underline{\makebox[12mm]{\courseYear}} КУРСА
+    \reportField{44mm}{\levelEducation}{(уровень профессионального образования)}
+    ГРУППЫ \underline{\makebox[30mm]{\group}}\par
+    \vspace{7mm}
+
+    \reportField{\linewidth}{\MakeUppercase{\studentName}}{(ФИО полностью)}\par
+    \vspace{7mm}
+
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{69mm}@{\hspace{3mm}}p{98mm}@{}}
+        КАФЕДРА: & \departmentName \\\noalign{\vskip 6mm}
+        НАПРАВЛЕНИЕ ПОДГОТОВКИ (СПЕЦИАЛЬНОСТЬ): & \specialization \\\noalign{\vskip 6mm}
+        МЕСТО ПРОХОЖДЕНИЯ\newline ПРАКТИЧЕСКОЙ ПОДГОТОВКИ: & \practicePlace \\\noalign{\vskip 6mm}
+        СРОКИ ПРОХОЖДЕНИЯ\newline ПРАКТИЧЕСКОЙ ПОДГОТОВКИ: & \practiceDates
+    \end{tabular}\par
+    \vfill
+    МОСКВА\\
+    \yearFooter\par
+    \clearpage
+\endgroup
